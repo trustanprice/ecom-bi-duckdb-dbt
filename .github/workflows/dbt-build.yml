@@ -34,11 +34,17 @@ name: dbt Build (cloud)
 # collide on the same profile name.
 
 on:
-  schedule:
-    # Daily, 10:00 UTC. Always targets prod -- see the note above on why
-    # `inputs.environment || 'prod'` appears everywhere below instead of
-    # `inputs.environment` alone.
-    - cron: '0 10 * * *'
+  # Schedule trigger disabled 2026-11-20 -- the project is dormant (not
+  # being actively worked on right now), so the daily prod run was just
+  # burning AWS/MotherDuck spend and CI minutes against synthetic data
+  # nobody's looking at. Re-enable by uncommenting the block below
+  # whenever work on this resumes. workflow_dispatch below still works
+  # for manual runs in the meantime.
+  # schedule:
+  #   # Daily, 10:00 UTC. Always targets prod -- see the note above on why
+  #   # `inputs.environment || 'prod'` appears everywhere below instead of
+  #   # `inputs.environment` alone.
+  #   - cron: '0 10 * * *'
   workflow_dispatch:
     inputs:
       environment:
